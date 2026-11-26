@@ -366,9 +366,30 @@ Uses the local remote-tracking ref; it does not fetch."
           ("Sync"   10 my/magit-repolist-column-upstream-sync nil)
           ("Path"   99 magit-repolist-column-path nil))))
 
+(defun my/codex-display-buffer-in-smart-split (buffer _alist)
+  "Display BUFFER below a tall selected window or to the right of a wide one."
+  (let* ((source (selected-window))
+         (side (if (< (window-pixel-width source) (window-pixel-height source))
+                   'below
+                 'right)))
+    (when-let ((window (ignore-errors (split-window source nil side))))
+      (set-window-buffer window buffer)
+      window)))
+
+(defun my/codex-send-command-with-smart-split (command &rest args)
+  "Apply the Codex split rule while running COMMAND with ARGS."
+  (let ((display-buffer-alist
+         (cons '("\\`\\*codex:.*\\*\\'"
+                 (display-buffer-reuse-window my/codex-display-buffer-in-smart-split))
+               display-buffer-alist)))
+    (apply command args)))
+
 (use-package! codex
   :commands (codex codex-send-command-with-context)
   :init
   (setq codex-program (expand-file-name "~/.local/bin/codex")
         codex-terminal-backend 'app-server
-        codex-model "gpt-6.2-sol"))
+        codex-model "gpt-6.2-sol")
+  :config
+  (advice-add 'codex-send-command-with-context :around
+              #'my/codex-send-command-with-smart-split))
