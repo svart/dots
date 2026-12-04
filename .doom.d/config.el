@@ -72,6 +72,21 @@
 (setq doom-localleader-key ",")
 (setq doom-localleader-alt-key "M-,")
 
+;; Switch windows with Ctrl+Space and h/j/k/l, even with Ctrl held.
+;; Give the prefix priority over Evil states and buffer-local bindings.
+(defvar my/window-switch-emulation-alist
+  (let ((map (make-sparse-keymap)))
+    (keymap-set map "C-SPC h" #'windmove-left)
+    (keymap-set map "C-SPC j" #'windmove-down)
+    (keymap-set map "C-SPC k" #'windmove-up)
+    (keymap-set map "C-SPC l" #'windmove-right)
+    (keymap-set map "C-SPC C-h" #'windmove-left)
+    (keymap-set map "C-SPC C-j" #'windmove-down)
+    (keymap-set map "C-SPC C-k" #'windmove-up)
+    (keymap-set map "C-SPC C-l" #'windmove-right)
+    (list (cons t map))))
+(add-to-list 'emulation-mode-map-alists 'my/window-switch-emulation-alist)
+
 ;; orgmode configuration
 ;; Default directory for storing org files
 (setq org-directory "~/Documents/org")
