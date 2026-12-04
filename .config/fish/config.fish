@@ -58,5 +58,6 @@ set -g fish_color_param 5f87ff
 set -g fish_color_valid_path 5f87ff --underline
 
 fish_add_path --global /home/svart/.opencode/bin
+fish_add_path --global "$HOME/work/ohos-toolchain/command-line-tools/sdk/default/openharmony/toolchains"
 
 direnv hook fish | source
