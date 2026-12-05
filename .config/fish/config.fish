@@ -25,7 +25,7 @@ function vterm_printf;
 end
 
 function vterm_prompt_end;
-    vterm_printf '51;A'(whoami)'@'(hostname)':'(pwd)
+    vterm_printf '51;A'(whoami)'@'"$hostname"':'(pwd)
 end
 
 functions --copy fish_prompt vterm_old_fish_prompt
@@ -39,7 +39,7 @@ function fish_prompt --description 'Write out the prompt; do not replace this. I
 end
 
 function fish_title
-    hostname
+    echo "$hostname"
     echo ":"
     prompt_pwd
 end
